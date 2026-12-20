@@ -53,7 +53,7 @@ if not defined PYTHON_EXE (
         exit /b 0
     )
     echo [ERROR] No se encontro una instalacion de Python 3 con Tkinter.
-    echo Puedes instalar Python 3 con: winget install Python.Python.3.13
+    echo Ejecuta install.bat o instala Python con: winget install Python.Python.3.12
     pause
     exit /b 1
 )

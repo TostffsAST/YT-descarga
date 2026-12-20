@@ -1,27 +1,37 @@
-# YT-DLP Downloader GUI (Windows 11)
+# Descargador yt-dlp (GUI para Windows 11)
 
-Interfaz gráfica de escritorio ligera para `yt-dlp` y `ffmpeg` hecha en Python 3 + Tkinter (sin dependencias externas de `pip`).
+Interfaz gráfica de escritorio ligera para `yt-dlp` y `ffmpeg` hecha en Python 3 + Tkinter (sin dependencias externas de `pip`). Pensada para que cualquier persona en Windows 11 pueda instalarla y usarla fácilmente.
+
+## Uso rápido para cualquier usuario (Windows 11)
+
+1. **Descarga y extrae el proyecto**: en GitHub haz clic en **Code → Download ZIP** y extrae el contenido en una carpeta de tu PC (por ejemplo, en *Documentos* o el *Escritorio*).
+2. **Instala las dependencias**: haz doble clic en **`install.bat`**. Comprobará automáticamente si te falta **Python 3.12**, **yt-dlp** o **FFmpeg** y los instalará usando `winget` (solo lo que falte).
+3. **Abre la aplicación**: haz doble clic en **`run.bat`** para iniciar el descargador.
+
+> **Nota sobre Windows SmartScreen**: al ejecutar `install.bat` o `run.bat` por primera vez, Windows puede mostrar el aviso *"Windows protegió su PC"* porque son scripts sin firma digital. Haz clic en ***Más información*** → ***Ejecutar de todas formas***.
+
+> Si `install.bat` acaba de instalar Python o FFmpeg, reinicia la terminal (o cierra y vuelve a abrir la ventana del Explorador) antes de lanzar `run.bat` para que Windows actualice el `PATH`.
 
 ## Requisitos
 
-- Windows 11
-- Python 3 con Tkinter (incluido en el instalador oficial de Python o en Python administrado por `uv`)
-- `yt-dlp` (instalable con `winget install yt-dlp.yt-dlp`)
-- `ffmpeg` (instalable con `winget install Gyan.FFmpeg`)
+- Windows 11 con `winget` (incluido en *App Installer* desde Microsoft Store).
+- Python 3 con Tkinter (`Python.Python.3.12`), `yt-dlp` (`yt-dlp.yt-dlp`) y `ffmpeg` (`Gyan.FFmpeg`) — todos instalados automáticamente por `install.bat` si faltan.
 
 > La aplicación detecta `yt-dlp` y `ffmpeg` automáticamente tanto en `PATH` como en rutas típicas de `winget` (`%LOCALAPPDATA%\Microsoft\WinGet\Links` y `Packages`).
 
-## Cómo ejecutarlo
+## Ejecución manual (opcional)
 
-1. Haz doble clic en `run.bat` (cambia automáticamente al directorio del proyecto con `cd /d "%~dp0"`, evitando `C:\Windows\System32`).
-2. También puedes ejecutarlo manualmente desde PowerShell en la carpeta del proyecto:
-   ```powershell
-   python app.py
-   ```
-   O si usas `uv`:
-   ```powershell
-   uv run --no-project python app.py
-   ```
+Desde PowerShell dentro de la carpeta del proyecto:
+
+```powershell
+python app.py
+```
+
+O si usas `uv`:
+
+```powershell
+uv run --no-project python app.py
+```
 
 ## Funciones incluidas
 
@@ -29,7 +39,7 @@ Interfaz gráfica de escritorio ligera para `yt-dlp` y `ffmpeg` hecha en Python 
 - **Modos**: Video (`MP4` con `--merge-output-format mp4`) o Audio (`MP3` con `-x --audio-format mp3`).
 - **Límite de resolución**: Máxima, 2160p, 1440p, 1080p, 720p, 480p y 360p.
 - **Playlists**: checkbox **"Descargar playlist completa"** desactivado por defecto (siempre pasa `--no-playlist` si no está marcado).
-- **Destino fijo y seguro**: siempre guarda en `C:\Users\<usuario>\Downloads` usando `-P` y validando que nunca se use `C:\Windows\System32` como `cwd` o salida.
+- **Destino fijo y seguro**: siempre guarda en la carpeta `Downloads` del usuario actual (`%USERPROFILE%\Downloads`) usando `-P` y validando que nunca se use `C:\Windows\System32` como `cwd` o salida.
 - **Progreso en vivo**: hilo en segundo plano con barra de progreso, porcentaje, velocidad, ETA, fase (`[Merger]`, `[ExtractAudio]`, elemento de playlist) y consola embebida con colores.
 - **Control**: botón **Cancelar** (termina el árbol de procesos de `yt-dlp` y `ffmpeg`), **Abrir carpeta Descargas** y **Actualizar yt-dlp** (`yt-dlp -U`).
 - **Limpieza**: elimina archivos temporales residuales (`.part`, `.ytdl`, `.temp`, `.part-Frag*`) creados durante la descarga actual sin tocar archivos previos del usuario.
@@ -37,6 +47,7 @@ Interfaz gráfica de escritorio ligera para `yt-dlp` y `ffmpeg` hecha en Python 
 
 ## Archivos del proyecto
 
-- `app.py` — Aplicación completa en Python 3 + Tkinter.
+- `install.bat` — Instalador automático de Python 3.12, `yt-dlp` y `FFmpeg` mediante `winget`.
 - `run.bat` — Lanzador para Windows 11 con detección automática de Python y `cd /d "%~dp0"`.
-- `README.md` — Guía rápida de uso.
+- `app.py` — Aplicación completa en Python 3 + Tkinter.
+- `README.md` — Guía rápida de instalación y uso.
