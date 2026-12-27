@@ -4,17 +4,33 @@ Interfaz gráfica de escritorio ligera para `yt-dlp` y `ffmpeg` hecha en Python 
 
 ## Versión portable (para cualquier usuario)
 
-No necesitas instalar Python, `winget`, `yt-dlp` ni `ffmpeg`:
+No necesitas instalar Python, `winget`, `yt-dlp` ni `ffmpeg`. Todo viene empaquetado en un único archivo `.zip` listo para descomprimir y usar:
 
-1. **Descarga el archivo `.zip`** (`Descargador-yt-dlp-Portable-Win11.zip`) desde Google Drive.
+- **Descarga directa (Google Drive)**: [Descargador-yt-dlp-Portable-Win11.zip](https://drive.google.com/file/d/14HOGVNEFPAvynVA4JPNxLsmeFYlNla26/view?usp=drivesdk) (`210.9 MB`)
+- **Carpeta en Google Drive**: [Descargador-yt-dlp-Portable](https://drive.google.com/drive/folders/1yZm-sGdhd7trj45WI5lJAYKBdl4bop4l)
+
+### Pasos para usarla
+1. **Descarga el archivo `.zip`** desde el enlace de Google Drive de arriba (`Descargador-yt-dlp-Portable-Win11.zip`).
 2. **Descomprímelo** en una carpeta de tu PC (haz clic derecho sobre el `.zip` → *Extraer todo...*).
 3. **Ábrelo**: entra a la carpeta descomprimida y haz doble clic en **`Descargador yt-dlp.exe`**.
 
+### Qué incluye el `.zip`
+```text
+Descargador yt-dlp.exe     # Aplicación gráfica portable (Windows 11)
+_internal\                 # Entorno Python + Tkinter empaquetado
+bin\
+  ├─ yt-dlp.exe            # v2026.12.12
+  ├─ ffmpeg.exe            # v9.1-full_build (gyan.dev)
+  └─ ffprobe.exe           # v9.1-full_build (gyan.dev)
+```
+
 > **Nota sobre Windows SmartScreen**: al abrir `Descargador yt-dlp.exe` por primera vez, Windows puede mostrar el aviso *"Windows protegió su PC"* porque el ejecutable no cuenta con firma digital comercial. Haz clic en ***Más información*** → ***Ejecutar de todas formas***.
 
-> **Estructura de la carpeta portable**: mantén `Descargador yt-dlp.exe` junto a las carpetas `_internal\` y `bin\` (esta última incluye `yt-dlp.exe`, `ffmpeg.exe` y `ffprobe.exe`). Las descargas se guardan siempre en la carpeta **Descargas** real del usuario (`%USERPROFILE%\Downloads`).
+> **Importante**: no muevas `Descargador yt-dlp.exe` fuera de su carpeta; debe permanecer junto a `_internal\` y `bin\`. Las descargas se guardan siempre en tu carpeta **Descargas** (`%USERPROFILE%\Downloads`).
 
-> Puedes mantener `yt-dlp` al día directamente desde el botón **Actualizar yt-dlp** dentro de la app (ejecuta `bin\yt-dlp.exe -U`).
+> **Actualizaciones**: puedes mantener `yt-dlp` al día directamente con el botón **Actualizar yt-dlp** dentro de la app (ejecuta `bin\yt-dlp.exe -U`).
+
+> **Nota sobre el repositorio Git**: los binarios pesados (`.exe`, `.zip`, `bin/`, `dist/`, `dist_package/`, `build/`, `*.spec`) están excluidos en `.gitignore` para mantener el repositorio ligero; por eso el ejecutable portable se distribuye desde Google Drive.
 
 ## Uso rápido desde el repositorio (Windows 11)
 
