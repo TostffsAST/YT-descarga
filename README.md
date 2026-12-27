@@ -1,23 +1,37 @@
 # Descargador yt-dlp (GUI para Windows 11)
 
-Interfaz gráfica de escritorio ligera para `yt-dlp` y `ffmpeg` hecha en Python 3 + Tkinter (sin dependencias externas de `pip`). Pensada para que cualquier persona en Windows 11 pueda instalarla y usarla fácilmente.
+Interfaz gráfica de escritorio ligera para `yt-dlp` y `ffmpeg` hecha en Python 3 + Tkinter. Disponible tanto como **versión 100% portable** (un único `.zip` con todo incluido) como desde código fuente.
 
-## Uso rápido para cualquier usuario (Windows 11)
+## Versión portable (para cualquier usuario)
+
+No necesitas instalar Python, `winget`, `yt-dlp` ni `ffmpeg`:
+
+1. **Descarga el archivo `.zip`** (`Descargador-yt-dlp-Portable-Win11.zip`) desde Google Drive.
+2. **Descomprímelo** en una carpeta de tu PC (haz clic derecho sobre el `.zip` → *Extraer todo...*).
+3. **Ábrelo**: entra a la carpeta descomprimida y haz doble clic en **`Descargador yt-dlp.exe`**.
+
+> **Nota sobre Windows SmartScreen**: al abrir `Descargador yt-dlp.exe` por primera vez, Windows puede mostrar el aviso *"Windows protegió su PC"* porque el ejecutable no cuenta con firma digital comercial. Haz clic en ***Más información*** → ***Ejecutar de todas formas***.
+
+> **Estructura de la carpeta portable**: mantén `Descargador yt-dlp.exe` junto a las carpetas `_internal\` y `bin\` (esta última incluye `yt-dlp.exe`, `ffmpeg.exe` y `ffprobe.exe`). Las descargas se guardan siempre en la carpeta **Descargas** real del usuario (`%USERPROFILE%\Downloads`).
+
+> Puedes mantener `yt-dlp` al día directamente desde el botón **Actualizar yt-dlp** dentro de la app (ejecuta `bin\yt-dlp.exe -U`).
+
+## Uso rápido desde el repositorio (Windows 11)
 
 1. **Descarga y extrae el proyecto**: en GitHub haz clic en **Code → Download ZIP** y extrae el contenido en una carpeta de tu PC (por ejemplo, en *Documentos* o el *Escritorio*).
 2. **Instala las dependencias**: haz doble clic en **`install.bat`**. Comprobará automáticamente si te falta **Python 3.12**, **yt-dlp** o **FFmpeg** y los instalará usando `winget` (solo lo que falte).
 3. **Abre la aplicación**: haz doble clic en **`run.bat`** para iniciar el descargador.
 
-> **Nota sobre Windows SmartScreen**: al ejecutar `install.bat` o `run.bat` por primera vez, Windows puede mostrar el aviso *"Windows protegió su PC"* porque son scripts sin firma digital. Haz clic en ***Más información*** → ***Ejecutar de todas formas***.
+> **Nota sobre Windows SmartScreen**: al ejecutar `install.bat` o `run.bat` por primera vez, Windows puede mostrar el aviso *"Windows protegió su PC"*. Haz clic en ***Más información*** → ***Ejecutar de todas formas***.
 
 > Si `install.bat` acaba de instalar Python o FFmpeg, reinicia la terminal (o cierra y vuelve a abrir la ventana del Explorador) antes de lanzar `run.bat` para que Windows actualice el `PATH`.
 
-## Requisitos
+## Requisitos (solo modo código fuente)
 
 - Windows 11 con `winget` (incluido en *App Installer* desde Microsoft Store).
 - Python 3 con Tkinter (`Python.Python.3.12`), `yt-dlp` (`yt-dlp.yt-dlp`) y `ffmpeg` (`Gyan.FFmpeg`) — todos instalados automáticamente por `install.bat` si faltan.
 
-> La aplicación detecta `yt-dlp` y `ffmpeg` automáticamente tanto en `PATH` como en rutas típicas de `winget` (`%LOCALAPPDATA%\Microsoft\WinGet\Links` y `Packages`).
+> La aplicación prioriza automáticamente los binarios portables dentro de `<carpeta_app>\bin\` y, si no existen, busca `yt-dlp` y `ffmpeg` en `PATH` y en rutas típicas de `winget` (`%LOCALAPPDATA%\Microsoft\WinGet\Links` y `Packages`).
 
 ## Ejecución manual (opcional)
 
@@ -49,5 +63,5 @@ uv run --no-project python app.py
 
 - `install.bat` — Instalador automático de Python 3.12, `yt-dlp` y `FFmpeg` mediante `winget`.
 - `run.bat` — Lanzador para Windows 11 con detección automática de Python y `cd /d "%~dp0"`.
-- `app.py` — Aplicación completa en Python 3 + Tkinter.
-- `README.md` — Guía rápida de instalación y uso.
+- `app.py` — Aplicación completa en Python 3 + Tkinter (compatible con PyInstaller y `bin\` portable).
+- `README.md` — Guía rápida de la versión portable y del modo código fuente.

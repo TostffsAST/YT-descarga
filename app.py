@@ -17,8 +17,16 @@ from pathlib import Path
 from tkinter import messagebox, ttk
 from typing import Callable
 
+def get_app_dir() -> Path:
+    """Devuelve la carpeta base de la app tanto en desarrollo (.py) como empaquetada (.exe)."""
+    if getattr(sys, "frozen", False):
+        return Path(os.path.dirname(os.path.abspath(sys.executable)))
+    return Path(os.path.dirname(os.path.abspath(__file__)))
+
+
 APP_TITLE = "YT-DLP Downloader · Windows 11"
-APP_DIR = Path(__file__).resolve().parent
+APP_DIR = get_app_dir()
+LOCAL_BIN_DIR = APP_DIR / "bin"
 
 RESOLUTIONS = [
     ("Máxima", None),
@@ -134,12 +142,20 @@ def _winget_search_dirs() -> list[Path]:
 
 
 def find_executable(name: str) -> str | None:
-    """Busca un ejecutable en PATH y en rutas típicas de winget/Windows."""
+    """Busca primero en <carpeta_app>\\bin y luego en PATH / rutas típicas de winget."""
     exe_name = name if name.lower().endswith(".exe") else f"{name}.exe"
+
+    # Prioridad 1: binarios portables junto al ejecutable / script
+    local_candidate = LOCAL_BIN_DIR / exe_name
+    if local_candidate.is_file():
+        return str(local_candidate.resolve())
+
+    # Prioridad 2: PATH del sistema
     found = shutil.which(name) or shutil.which(exe_name)
     if found:
         return found
 
+    # Prioridad 3: rutas típicas de winget / scoop / choco
     for directory in _winget_search_dirs():
         candidate = directory / exe_name
         if candidate.is_file():
@@ -177,7 +193,7 @@ class ToolStatus:
 
 
 def check_dependencies() -> ToolStatus:
-    """Comprueba la disponibilidad de yt-dlp y ffmpeg."""
+    """Comprueba la disponibilidad de yt-dlp y ffmpeg (priorizando bin\\ local)."""
     status = ToolStatus()
     status.yt_dlp_path = find_executable("yt-dlp")
     if status.yt_dlp_path:
@@ -773,7 +789,7 @@ class YtDlpGuiApp:
             self._set_badge(self.ytdlp_badge, self.ytdlp_badge_var, "yt-dlp: No encontrado", False)
             if log_result:
                 self._append_log(
-                    "[ERROR] yt-dlp no está en PATH ni en rutas típicas de winget. "
+                    "[ERROR] yt-dlp no está en bin\\, PATH ni rutas típicas de winget. "
                     "Instálalo con: winget install yt-dlp.yt-dlp",
                     "error",
                 )
@@ -1187,6 +1203,23 @@ class YtDlpGuiApp:
 
 
 def main() -> None:
+    if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
+        import json
+
+        status = check_dependencies()
+        report = {
+            "frozen": bool(getattr(sys, "frozen", False)),
+            "app_dir": str(APP_DIR),
+            "local_bin_dir": str(LOCAL_BIN_DIR),
+            "downloads_dir": str(get_downloads_dir()),
+            "yt_dlp_path": status.yt_dlp_path,
+            "yt_dlp_version": status.yt_dlp_version,
+            "ffmpeg_path": status.ffmpeg_path,
+            "ffmpeg_version": status.ffmpeg_version,
+        }
+        Path(sys.argv[2]).write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+        return
+
     enable_dpi_awareness()
     root = tk.Tk()
     YtDlpGuiApp(root)
